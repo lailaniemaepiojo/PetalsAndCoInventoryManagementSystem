@@ -1,0 +1,63 @@
+public class BouquetAccessories extends Product {
+
+    private String accessoryType; 
+    private String color;
+
+    public BouquetAccessories(String id, String name, double unitPrice, int quantity, int reorderLevel,
+                              String accessoryType, String color) {
+        super(id, name, unitPrice, quantity, reorderLevel);
+        setAccessoryType(accessoryType);
+        setColor(color);
+    }
+
+    public String getAccessoryType() {
+        return accessoryType;
+    }
+
+    public void setAccessoryType(String accessoryType) {
+        if (accessoryType != null && !accessoryType.trim().isEmpty()) {
+            this.accessoryType = accessoryType.trim();
+        } else {
+            throw new IllegalArgumentException("Accessory type cannot be null or blank.");
+        }
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        if (color != null && !color.trim().isEmpty()) {
+            this.color = color.trim();
+        } else {
+            throw new IllegalArgumentException("Color cannot be null or blank.");
+        }
+    }
+
+    @Override
+    public String getCategoryName() {
+        return "Accessories";
+    }
+
+    @Override
+    public String getProductVariant() {
+        return "Add-on: " + accessoryType;
+    }
+
+    @Override
+    public String getProductColor() {
+        return color;
+    }
+
+    @Override
+    public void updateCategoryDetails(String newValue) {
+        if (newValue == null || newValue.trim().isEmpty()) {
+            throw new IllegalArgumentException("Accessory details cannot be null or blank.");
+        }
+        String[] parts = newValue.split("\\|", 2);
+        setAccessoryType(parts[0]);
+        if (parts.length == 2 && !parts[1].trim().isEmpty()) {
+            setColor(parts[1]);
+        }
+    }
+}
