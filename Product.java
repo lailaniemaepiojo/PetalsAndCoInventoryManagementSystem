@@ -19,7 +19,7 @@ public abstract class Product {
     }
 
     public void setId(String id) {
-        if (id != null && !id.isBlank()) {
+        if (id != null && !id.isEmpty()) {
             this.id = id.trim();
         } else {
             throw new IllegalArgumentException("ID cannot be null or blank.");
@@ -31,7 +31,7 @@ public abstract class Product {
     }
 
     public void setName(String name) {
-        if (name != null && !name.isBlank()) {
+        if (name != null && !name.isEmpty()) {
             this.name = name.trim();
         } else {
             throw new IllegalArgumentException("Name cannot be null or blank.");
