@@ -1,13 +1,13 @@
-import java.io.BufferedReader; // BONUS: File Persistence 
-import java.io.BufferedWriter; // BONUS: File Persistence & Report Export 
-import java.io.File; // BONUS: File Persistence 
-import java.io.FileReader; // BONUS: File Persistence 
-import java.io.FileWriter; // BONUS: File Persistence & Report Export 
-import java.io.IOException; // BONUS: File Persistence & Report Export
-import java.nio.file.Files; // BONUS: File Persistence
-import java.nio.file.Path; // BONUS: File Persistence
-import java.nio.file.StandardCopyOption; // BONUS: File Persistence 
-import java.time.LocalDate; // BONUS: Expiry and Warranty Alerts 
+import java.io.BufferedReader; // Bonus: File Persistence 
+import java.io.BufferedWriter; // Bonus: File Persistence & Report Export 
+import java.io.File; // Bonus: File Persistence 
+import java.io.FileReader; // Bonus: File Persistence 
+import java.io.FileWriter; // Bonus: File Persistence & Report Export 
+import java.io.IOException; // Bonus: File Persistence & Report Export 
+import java.nio.file.Files; // Bonus: File Persistence 
+import java.nio.file.Path; // Bonus: File Persistence 
+import java.nio.file.StandardCopyOption; // Bonus: File Persistence 
+import java.time.LocalDate; // Bonus: Expiry and Warranty Alerts 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -27,8 +27,8 @@ public class Inventory {
         transactions.add(new StockTransaction(transactionSequence, type, productId, quantity));
     }
 
-    // Adds a product; duplicate IDs are not allowed
-    // BONUS: Custom Exceptions & Throws DuplicateProductException instead of returning false
+    // Adds a product. duplicate IDs are not allowed
+    // Bonus: Custom Exceptions. Throws DuplicateProductException instead of returning false
     public void addProduct(Product product) throws DuplicateProductException {
         if (product == null) {
             throw new IllegalArgumentException("Product cannot be null.");
@@ -40,7 +40,7 @@ public class Inventory {
         recordTransaction("ADD", product.getId(), product.getQuantity());
     }
 
-    // Finds a product by ID; returns null if none
+    // Finds a product by ID. returns null if none
     public Product findProductById(String id) {
         if (id == null) {
             return null;
@@ -54,8 +54,8 @@ public class Inventory {
         return null;
     }
 
-    // Finds a product by ID; throws an error if none
-    // BONUS: Custom Exceptions & Enforces product existence via custom exception
+    // Finds a product by ID. throws an error if none
+    // Bonus: Custom Exceptions. Enforces product existence via custom exception
     public Product requireProductById(String id) throws ProductNotFoundException {
         Product p = findProductById(id);
         if (p == null) {
@@ -80,7 +80,7 @@ public class Inventory {
     }
 
     // Edits an existing product
-    // BONUS: Expiry and Warranty Alerts & Custom Exceptions
+    // Bonus: Expiry and Warranty Alerts & Custom Exceptions 
     public void updateProduct(String id, String name, double unitPrice, int reorderLevel,
                               String categoryDetails, LocalDate trackingDate) throws ProductNotFoundException {
         Product p = requireProductById(id);
@@ -93,7 +93,7 @@ public class Inventory {
     }
 
     // Removes a product
-    // BONUS: Custom Exceptions 
+    // Bonus: Custom Exceptions 
     public void deleteProduct(String id) throws ProductNotFoundException {
         Product p = requireProductById(id);
         int removedQty = p.getQuantity();
@@ -102,7 +102,7 @@ public class Inventory {
     }
 
     // Adds stock
-    // BONUS: Custom Exceptions 
+    // Bonus: Custom Exceptions 
     public void stockIn(String id, int amount) throws ProductNotFoundException {
         if (amount <= 0) {
             throw new IllegalArgumentException("Stock-in quantity must be positive.");
@@ -113,7 +113,7 @@ public class Inventory {
     }
 
     // Deducts stock if there is enough
-    // BONUS: Custom Exceptions 
+    // Bonus: Custom Exceptions 
     public void stockOut(String id, int amount) throws ProductNotFoundException, InsufficientStockException {
         if (amount <= 0) {
             throw new IllegalArgumentException("Stock-out quantity must be positive.");
@@ -128,7 +128,7 @@ public class Inventory {
     }
 
     // Checks stock, then deducts all cart items
-    // BONUS: Point-of-Sale Module & Custom Exceptions  Deducts cart items and returns newly low-stock items
+    // Bonus: Point-of-Sale Module & Custom Exceptions. Deducts cart items and returns newly low-stock items
     public List<Product> checkoutCart(List<CartItem> cart)
             throws ProductNotFoundException, InsufficientStockException {
         for (CartItem item : cart) {
@@ -152,7 +152,7 @@ public class Inventory {
     }
 
     // Bulk discount (1000 and up) or loyalty discount
-    // BONUS: Point-of-Sale Module Discount business rules
+    // Bonus: Point-of-Sale Module. Discount business rules
     public double getDiscountRate(double subtotal, boolean loyalty) {
         if (subtotal >= 1000.0) {
             return 0.10;
@@ -190,7 +190,7 @@ public class Inventory {
     }
 
     // List of products with date alerts
-    // BONUS: Expiry and Warranty Alerts, Returns products expired, near expiry, or out of warranty
+    // Bonus: Expiry and Warranty Alerts. Returns products expired, near expiry, or out of warranty
     public List<Product> getDateAlertProducts(LocalDate referenceDate) {
         List<Product> alerts = new ArrayList<>();
         for (Product p : products) {
@@ -276,12 +276,12 @@ public class Inventory {
         report.put("categoryCounts", tallyCategoriesRecursive(0, new LinkedHashMap<String, int[]>()));
         report.put("categoryValues", sumCategoryValuesRecursive(0, new LinkedHashMap<String, Double>()));
         report.put("lowStock", getLowStockProducts());
-        report.put("dateAlerts", getDateAlertProducts(LocalDate.now())); // BONUS: Expiry and Warranty Alerts 
+        report.put("dateAlerts", getDateAlertProducts(LocalDate.now())); // [BONUS: Expiry and Warranty Alerts (+3 pts)]
         return report;
     }
 
     // Saves products and transactions to files
-    // BONUS: File Persistence Saves products and transactions to CSV files
+    // Bonus: File Persistence. Saves products and transactions to CSV files
     public void saveToFiles(String productFile, String transactionFile) throws IOException {
         try (BufferedWriter pw = new BufferedWriter(new FileWriter(productFile))) {
             pw.write("Class,ID,Name,UnitPrice,Quantity,ReorderLevel,Detail,Color,ExpiryOrWarrantyDate");
@@ -303,7 +303,7 @@ public class Inventory {
     }
 
     // Loads saved data from files
-    // BONUS: File Persistence Loads products and transactions on startup; returns false if missing
+    // Bonus: File Persistence. Loads products and transactions on startup; returns false if missing
     public boolean loadFromFiles(String productFile, String transactionFile) {
         File pFile = new File(productFile);
         if (!pFile.exists()) {
@@ -328,7 +328,7 @@ public class Inventory {
                 int reorder = Integer.parseInt(cols[5].trim());
                 String detail = cols[6].trim();
                 String color = cols[7].trim();
-                LocalDate date = LocalDate.parse(cols[8].trim()); // BONUS: Expiry and Warranty Alerts 
+                LocalDate date = LocalDate.parse(cols[8].trim()); // Bonus: Expiry and Warranty Alerts 
 
                 Product loaded = createProductFromType(type, id, name, price, qty, reorder, detail, color, date);
                 if (loaded != null) {
@@ -373,7 +373,7 @@ public class Inventory {
     }
 
     // Splits a CSV line into columns
-    // BONUS: File Persistence Splits a CSV line, keeping commas that are inside quotes
+    // Bonus: File Persistence. Splits a CSV line, keeping commas that are inside quotes
     private String[] parseCsvLine(String line) {
         List<String> fields = new ArrayList<>();
         StringBuilder field = new StringBuilder();
@@ -397,7 +397,7 @@ public class Inventory {
     }
 
     // Makes a backup copy of a file
-    // BONUS: File Persistence Keeps a copy of unreadable data before it gets overwritten on exit
+    // Bonus: File Persistence. Keeps a copy of unreadable data before it gets overwritten on exit
     private void backupFile(String fileName) {
         File source = new File(fileName);
         if (!source.exists()) {
@@ -412,7 +412,7 @@ public class Inventory {
     }
 
     // Rebuilds a product object from saved data
-    // BONUS: File Persistence & Expiry and Warranty Alerts 
+    // Bonus: File Persistence & Expiry and Warranty Alerts 
     private Product createProductFromType(String className, String id, String name, double price,
                                           int qty, int reorder, String detail, String color, LocalDate date) {
         switch (className) {
@@ -428,7 +428,7 @@ public class Inventory {
     }
 
     // Writes the summary report to a file
-    // BONUS: Report Export Exports summary report to .txt or .csv
+    // Bonus: Report Export. Exports summary report to .txt or .csv
     @SuppressWarnings("unchecked")
     public void exportSummaryReport(String fileName, boolean asCsv) throws IOException {
         Map<String, Object> report = buildSummaryReport();
@@ -481,7 +481,7 @@ public class Inventory {
     }
 
     // Writes the transaction history to a file
-    // BONUS: Report Export Exports transaction history to .txt or .csv
+    // Bonus: Report Export. Exports transaction history to .txt or .csv
     public void exportTransactionHistory(String fileName, boolean asCsv) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName))) {
             if (asCsv) {
